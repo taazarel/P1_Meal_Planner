@@ -1,6 +1,6 @@
-#include "Ingredients_struct.h"
+#include "include/Ingredients_struct.h"
 
-struct Ingredient liste[] = {{"potato", VEGETABLE, PIECES, DAYS_14},
+struct Ingredient liste[] = {{"potato", VEGETABLE, GRAM, DAYS_14},
                              {"onion", VEGETABLE, PIECES, DAYS_7},
                              {"oatmilk", PLANT_BASED, MILLILITERS, DAYS_7},
                              {"plantoil", PLANT_BASED, TABLESPOON, DAYS_14},
@@ -22,6 +22,7 @@ struct Ingredient liste[] = {{"potato", VEGETABLE, PIECES, DAYS_14},
                              {"tomato", VEGETABLE, PIECES, DAYS_7},
                              {"rice", PASTA, GRAM, DAYS_30},
                              {"bread", BREAD, GRAM, DAYS_14},
+                             {"grated nutmeg", NUT, TEASPOON, DAYS_30},
                              {"beef", MEAT, GRAM, DAYS_7}};
 
 const int antal = sizeof(liste) / sizeof(liste[0]);

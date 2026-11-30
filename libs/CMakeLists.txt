@@ -1,4 +1,4 @@
-add_library(ingredients_struct STATIC Ingredients_struct_Udkast.c)
+add_library(ingredients_struct STATIC Ingredients_struct.c)
 target_include_directories(ingredients_struct PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 add_library(dish_struct INTERFACE)

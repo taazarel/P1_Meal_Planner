@@ -10,7 +10,8 @@ enum category {
   SNACKS,
   MEAT,
   EGG_PRODUCT,
-  BREAD
+  BREAD,
+  NUT,
 };
 
 enum unit_of_measurement {
@@ -39,8 +40,6 @@ typedef struct Ingredient {
   enum expiry expiry;
 } Ingredient_t;
 
-
 extern struct Ingredient liste[];
-
 
 #endif
