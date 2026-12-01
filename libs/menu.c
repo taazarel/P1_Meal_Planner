@@ -45,7 +45,7 @@ int next_page(void)
 
         /* Kun keybinds */
         mvprintw(1, 2, "UP/DOWN: move");
-        mvprintw(2, 2, "ENTER/SPACE: toggle   d: done   q: quit");
+        mvprintw(2, 2, "ENTER/SPACE: toggle   d: done   q: quit. r: show recipe");
         refresh();
 
         int key = getch();
@@ -53,6 +53,7 @@ int next_page(void)
             return 0;
         if (key == 'q' || key == 'Q')
             return -1;
+        if(key == 'r' || key == 'R')show_recipe();
     }
 }
 
@@ -95,11 +96,7 @@ int run_menu()
 
     if (welcome_page())
     {
-        result = next_page();
-        if (result == 0)
-        {
-            show_recipe();
-        }
+        result = next_page();   
     }
     else
     {
