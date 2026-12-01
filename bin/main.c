@@ -3,4 +3,4 @@
 #include "../libs/include/dish_struct.h"
 #include "../libs/include/menu.h"
 
-int main(void) { return 0; }
+int main(void) { run_menu();return 0; }
