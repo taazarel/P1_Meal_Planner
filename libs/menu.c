@@ -3,7 +3,9 @@
 #include <string.h>
 #include "menu.h"
 
-
+#ifndef RECIPE_FILE
+#define RECIPE_FILE "../recipies/cream_potatoes.txt"
+#endif
 
 void print_centered(int row, const char *text)
 {
