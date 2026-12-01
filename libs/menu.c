@@ -3,9 +3,7 @@
 #include <string.h>
 #include "menu.h"
 
-#ifndef RECIPE_FILE
-#define RECIPE_FILE "../recipies/cream_potatoes.txt"
-#endif
+
 
 void print_centered(int row, const char *text)
 {
@@ -44,7 +42,7 @@ int next_page(void)
         clear();
 
         /* Kun keybinds */
-        mvprintw(1, 2, "UP/DOWN: move"); /*på række 1 og 2*/
+        mvprintw(1, 2, "UP/DOWN: move");
         mvprintw(2, 2, "ENTER/SPACE: toggle   d: done   q: quit");
         refresh();
 
