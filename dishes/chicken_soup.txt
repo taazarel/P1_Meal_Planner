@@ -2,3 +2,4 @@
 200 GRAM carrot
 3 PIECES onion
 300 GRAM potato
+100 GRAM carrot
