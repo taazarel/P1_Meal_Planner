@@ -1,0 +1,10 @@
+200 GRAM rice
+100 GRAM canned_beans
+100 GRAM carrot
+1 PIECES onion
+100 GRAM cucumber
+100 GRAM tomato
+50 GRAM cheese
+1 PIECES garlic
+50 GRAM chips
+1 TEASPOON plantoil

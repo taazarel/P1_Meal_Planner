@@ -1,7 +1,7 @@
 You need the following:
 200 GRAM spaghetti
 150 GRAM beef
-4 PIECES tomato
+100 GRAM tomato
 200 GRAM canned_tomato
 0.5 PIECES onion
 1 PIECES garlic
@@ -13,6 +13,8 @@ You need the following:
 1 PIECES broth
 1 TEASPOON salt_and_peber
 200 MILLILITERS water
+
+Cooking time = 50 minutter
 
 Skær grøntsager gulerød, tomat, hvidløg.
 Opvarm en gryde med olie og svits grøntsagerne heri. 

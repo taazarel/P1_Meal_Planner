@@ -19,7 +19,7 @@ struct Ingredient liste[] = {{"potato", VEGETABLE, GRAM},
                              {"butter", DAIRY_PRODUCT, GRAM},
                              {"milk", DAIRY_PRODUCT, MILLILITERS},
                              {"pork", MEAT, GRAM},
-                             {"tomato", VEGETABLE, PIECES},
+                             {"tomato", VEGETABLE, GRAM},
                              {"rice", PASTA, GRAM},
                              {"bread", BREAD, GRAM},
                              {"grated_nutmeg", NUT, TEASPOON},
@@ -27,7 +27,9 @@ struct Ingredient liste[] = {{"potato", VEGETABLE, GRAM},
                              {"canned_tomato", VEGETABLE, GRAM},
                              {"oregano", SPICE, TEASPOON},
                              {"sugar", PLANT_BASED, GRAM},
-                             {"salt and peber", SPICE, TEASPOON},
-                             {"water", OTHER, MILLILITERS}};
+                             {"salt_and_peber", SPICE, TEASPOON},
+                             {"water", OTHER, MILLILITERS},
+                             {"cucumber", VEGETABLE, GRAM},
+                             {"canned_beans", VEGETABLE, GRAM}};
 
 const int total = sizeof(liste) / sizeof(liste[0]);

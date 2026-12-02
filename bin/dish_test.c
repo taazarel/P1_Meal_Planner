@@ -9,6 +9,9 @@ int main(void) {
       .muslim = 1,
       .hindu = 1,
       .vegetarian = 1,
+      .gluten_intolerant = 1,
+      .kosher = 1,
+      .pescetarian =1,
   };
 
   dish_t cream_potatoes = {
