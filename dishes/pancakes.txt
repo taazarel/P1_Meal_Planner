@@ -1,5 +1,5 @@
 200 GRAM flour 
 200 MILLILITERS milk
+100 GRAM sugar
 50 GRAM butter
-100 GRAM chicken 
 2 PIECES eggs
