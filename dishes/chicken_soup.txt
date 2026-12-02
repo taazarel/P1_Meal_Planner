@@ -7,3 +7,5 @@
 1 PIECES broth
 100 GRAM potato
 1 TABLESPOON plantoil
+1 TABLESPOON salt_and_peber
+400 MILLILITERS water
