@@ -12,6 +12,7 @@ enum category {
   EGG_PRODUCT,
   BREAD,
   NUT,
+  SPICE,
 };
 
 enum unit_of_measurement {
