@@ -2,6 +2,8 @@
 #include <ncurses.h> 
 #include <string.h>
 #include "menu.h"
+#include "store_ingredients.h"
+
 
 #ifndef RECIPE_FILE
 #define RECIPE_FILE "../recipies/cream_potatoes.txt"
@@ -39,21 +41,41 @@ int welcome_page(void)
 
 int next_page(void)
 {
+    int cursor = 0;
     for (;;)
     {
+        
         clear();
 
         /* Kun keybinds */
         mvprintw(1, 2, "UP/DOWN: move");
         mvprintw(2, 2, "ENTER/SPACE: toggle   d: done   q: quit. r: show recipe");
+        for (int i = 0; i < total; i ++)
+        {
+            char marker = ' ';
+            if(i == cursor)
+            {
+                marker = '>';
+            }
+            mvprintw(3 + i, 2, "%c [] %s", marker, liste[i].name);
+        }
         refresh();
 
         int key = getch();
+        if(key == KEY_UP && cursor > 0)
+        {
+            cursor --;
+        }
+        if (key == KEY_DOWN && cursor < total - 1)
+            {
+                cursor++;
+            }
         if (key == 'd' || key == 'D')
             return 0;
         if (key == 'q' || key == 'Q')
             return -1;
-        if(key == 'r' || key == 'R')show_recipe();
+        if(key == 'r' || key == 'R')
+        show_recipe();
     }
 }
 
