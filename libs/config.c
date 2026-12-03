@@ -11,7 +11,7 @@ int make_config(void) {
 
   printf("Are you, vegatarian, vegan, muslim, hindu, lactose intolerant, "
          "gluten intolerant, kosher or pescetarian?\n");
-  printf("Please answer 1 for yes or 0 for nok, and seperate the answers with "
+  printf("Please answer 1 for yes or 0 for no, and seperate the answers with "
          "a comma\n");
 
   int arr[8];

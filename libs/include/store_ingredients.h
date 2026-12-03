@@ -5,13 +5,12 @@
 /*
 
 eksempel på brug
-store_ingredients("ingredients.txt") 
+store_ingredients("ingredients.txt")
 
 */
 extern const int total;
 
-
-int store_ingredients(const char *filename);
+int store_ingredients(void);
 
 int find_ingredients(const char *name);
 
