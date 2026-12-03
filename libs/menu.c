@@ -53,16 +53,16 @@ int next_page(void) {
   }
 }
 
-int show_recipe(void) {
+int show_recipe(char *filepath) {
   for (;;) {
-    FILE *file = fopen(RECIPE_FILE, "r");
+    FILE *file = fopen(filepath, "r");
     char line[256];
     int row = 1;
 
     clear();
 
     if (file == NULL) {
-      mvprintw(row, 2, "Could not open %s", RECIPE_FILE);
+      mvprintw(row, 2, "Could not open %s", filepath);
     } else {
       while (fgets(line, sizeof(line), file) != NULL) {
         mvprintw(row, 2, "%s", line);
