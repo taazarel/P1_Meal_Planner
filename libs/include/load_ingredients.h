@@ -1,7 +1,7 @@
 #ifndef LOAD_INGREDIENTS_H_
 #define LOAD_INGREDIENTS_H_
 
-#include "Ingredients_struct.h"
+#include "ingredients_struct.h"
 
 /*
 

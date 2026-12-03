@@ -1,6 +1,6 @@
 #ifndef CONFIG_H_
 #define CONFIG_H_
-#include "Ingredients_struct.h"
+#include "ingredients_struct.h"
 
 typedef struct config {
   int flags[8];

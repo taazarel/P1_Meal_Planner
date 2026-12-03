@@ -1,6 +1,6 @@
 #ifndef DISH_H_
 #define DISH_H_
-#include "Ingredients_struct.h"
+#include "ingredients_struct.h"
 
 typedef struct cooking_flags {
   int vegan;
@@ -12,7 +12,7 @@ typedef struct cooking_flags {
   int kosher;
   int pescetarian;
 
-} cooking_flags_t;
+} cooking_flags_t; // change this to not have _t in it
 
 typedef struct dish {
   char *name;
@@ -23,6 +23,6 @@ typedef struct dish {
   cooking_flags_t *flags;
   Ingredient_t ingredients[];
 
-} dish_t;
+} dish_t; // change this to not have _t in it
 
 #endif

@@ -1,5 +1,5 @@
 #include "include/config.h"
-#include "include/Ingredients_struct.h"
+#include "include/ingredients_struct.h"
 #include <stdio.h>
 
 int make_config(void) {

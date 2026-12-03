@@ -1,4 +1,4 @@
-#include "include/Ingredients_struct.h"
+#include "include/ingredients_struct.h"
 
 struct Ingredient liste[] = {{"potato", VEGETABLE, GRAM},
                              {"onion", VEGETABLE, PIECES},
