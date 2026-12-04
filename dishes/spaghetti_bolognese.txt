@@ -1,6 +1,6 @@
 200 GRAM spaghetti
 150 GRAM beef
-100 GRAM tomato
+3 PIECES tomato
 200 GRAM canned_tomato
 0.5 PIECES onion
 1 PIECES garlic
