@@ -1,6 +1,6 @@
 You need the following for nachos:
 200 GRAM chips
-200 PIECES cheese
+15 PIECES cheese
 100 GRAM chicken
 1 TABLESPOON plantoil
 
