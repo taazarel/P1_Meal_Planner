@@ -34,12 +34,12 @@ int load_ingredients(const char *filename, Ingredient_t list[], int max) {
   char unit_text[20];
   char name[50];
 
-  while (count < max && fscanf("%lf %19s %49s", &amount, &unit_text, name) == 3) {
+  while (count < max && fscanf(file, "%lf %19s %49s", &amount, unit_text, name) == 3) {
 
     enum unit_of_measurement unit;
     int index = find_ingredients(name);
 
-    if (!parse_unit(unit_text, name)) {
+    if (!parse_unit(unit_text, &unit)) {
       printf("Unit invalid %s\n", unit_text);
       continue;
     }
@@ -58,5 +58,5 @@ int load_ingredients(const char *filename, Ingredient_t list[], int max) {
   }
 
   fclose(file);
-  return amount;
+  return count;
 }
