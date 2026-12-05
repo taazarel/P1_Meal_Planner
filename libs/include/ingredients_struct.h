@@ -28,6 +28,7 @@ typedef struct Ingredient {
   char name[50];
   enum category category;
   enum unit_of_measurement unit_of_measurement;
+  double amount;
 } Ingredient_t; // Change this to not have _t in it
 
 extern struct Ingredient liste[];
