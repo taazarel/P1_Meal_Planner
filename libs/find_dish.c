@@ -9,57 +9,117 @@
 
 #define TOTAL_DISHES 10
 #define MAX_INGREDIENTS 50
-#define ARRAY_SIZE(array) (sizeof(array) / sizeof(array[0]))
 
-char **match_dish_and_fridge_malloc(char *files[TOTAL_DISHES], char *directory,
+char **match_dish_and_fridge_malloc(char **files, char *directory,
                                     Ingredient_t *ingredients_fridge,
                                     Ingredient_t *ingredients_dish) {
   int fridge_amount =
       load_ingredients("fridge.txt", ingredients_fridge, MAX_INGREDIENTS);
-  char **matching_dishes = (char **)malloc(sizeof(char[50]) * TOTAL_DISHES);
+  char **matching_dishes = (char **)malloc(sizeof(char *) * TOTAL_DISHES);
+  if (matching_dishes == NULL) {
+    printf("Error: Could not allocate memory for dishes");
+    exit(1);
+  }
+
+  size_t index = 0;
   for (size_t i = 0; i < TOTAL_DISHES; i++) {
-    char *filepath = directory;
-    filepath = strcat(filepath, files[i]);
+    size_t total_length = strlen(directory) + strlen(files[i]) + 1;
+    char *filepath = malloc(total_length);
+    if (filepath == NULL)
+      return matching_dishes;
+    strcpy(filepath, directory);
+    strcat(filepath, files[i]);
+
     int matches = 0;
     int dish_amount =
         load_ingredients(filepath, ingredients_dish, MAX_INGREDIENTS);
+    free(filepath);
+
     for (size_t j = 0; j < fridge_amount; j++) {
       for (size_t k = 0; k < dish_amount; k++) {
-        if (ingredients_fridge[j].name == ingredients_dish[k].name) {
-          if (ingredients_fridge[j].unit_of_measurement !=
-              ingredients_dish[k].unit_of_measurement) {
-            exit(1);
-          }
-          if (ingredients_fridge[j].amount >= ingredients_dish[k].amount) {
-            matches++;
-          }
+        if (strcmp(ingredients_fridge[j].name, ingredients_dish[k].name) != 0) {
+          continue;
+        }
+        if (ingredients_fridge[j].unit_of_measurement !=
+            ingredients_dish[k].unit_of_measurement) {
+          continue;
+        }
+        if (ingredients_fridge[j].amount >= ingredients_dish[k].amount) {
+          matches++;
         }
       }
     }
-    if (matches == dish_amount) {
-      matching_dishes[i] = files[i];
+    if (matches >= dish_amount) {
+      matching_dishes[index] = files[i];
+      index++;
     }
   }
   return matching_dishes;
 }
 
 char *find_dish(void) {
-  char *directory = "/home/celestia/Projects/P1_Meal_Planner/dishes/";
+  char *directory = "./dishes/";
+  DIR *dir;
   struct dirent *entry;
-  DIR *dir = opendir(directory);
+
+  dir = opendir(directory);
   if (dir == NULL) {
-    return "Error: is not a directory";
+    closedir(dir);
+    return "Error: Could not open dishes directory";
+    // Might just want this to exit instead
   }
-  char *files[TOTAL_DISHES];
-  for (size_t i = 0; i < TOTAL_DISHES; i++) {
-    entry = readdir(dir);
-    files[i] = entry->d_name;
+
+  char **files = (char **)malloc(sizeof(char *) * TOTAL_DISHES);
+  if (files == NULL) {
+    closedir(dir);
+    free(files);
+    return "Error: Could not allocate memory for the filepath array";
+    // Might just want this to exit instead
   }
+
+  int dish_count = 0;
+  while ((entry = readdir(dir)) != NULL && dish_count < TOTAL_DISHES) {
+    if (strcmp(entry->d_name, ".") == 0 || strcmp(entry->d_name, "..") == 0) {
+      continue;
+    }
+
+    size_t name_len = strlen(entry->d_name);
+    files[dish_count] = (char *)malloc(name_len + 1);
+    if (files[dish_count] == NULL) {
+      for (int i = 0; i < dish_count; i++)
+        free(files[i]);
+      free(files);
+      closedir(dir);
+      return "Error: Could not allocate memory for a filepath";
+    }
+
+    strcpy(files[dish_count], entry->d_name);
+    dish_count++;
+  }
+
+  closedir(dir);
 
   Ingredient_t ingredients_fridge[MAX_INGREDIENTS];
   Ingredient_t ingredients_dish[MAX_INGREDIENTS];
+
   char **matching_dishes = match_dish_and_fridge_malloc(
       files, directory, ingredients_fridge, ingredients_dish);
 
-  return matching_dishes[rand() % ARRAY_SIZE(matching_dishes)];
+  if (!matching_dishes) {
+    return "Error during dish matching";
+  }
+
+  char *result[TOTAL_DISHES];
+  int matches = 0;
+  for (int i = 0; i < TOTAL_DISHES; i++) {
+    if (matching_dishes[i] != NULL) {
+      result[matches] = matching_dishes[i];
+      matches++;
+      // printf("Match %d found\n", matches);
+    }
+  }
+
+  free(matching_dishes);
+
+  return matches ? result[rand() % matches] : "No matching dishes found";
 }

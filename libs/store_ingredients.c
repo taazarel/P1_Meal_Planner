@@ -41,7 +41,7 @@ int store_ingredients(void) {
     int index = find_ingredients(input);
 
     if (index == -1) {
-      printf("Not a ingredient %s\n", input);
+      printf("Not an ingredient %s\n", input);
       continue;
     }
 
@@ -53,7 +53,7 @@ int store_ingredients(void) {
       continue;
     }
 
-    fprintf(file, "%g %s %s\n", amount,
+    fprintf(file, "%lf %s %s\n", amount,
             unit_to_string(liste[index].unit_of_measurement),
             liste[index].name);
     count++;

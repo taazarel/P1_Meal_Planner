@@ -46,7 +46,7 @@ int load_ingredients(const char *filename, Ingredient_t list[], int max) {
     }
 
     if (index == -1) {
-      printf("Not a ingredient %s\n", name);
+      printf("Not an ingredient %s\n", name);
       continue;
     }
 
