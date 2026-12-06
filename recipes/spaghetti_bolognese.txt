@@ -1,12 +1,12 @@
 You need the following for spaghetti bolognese:
 200 GRAM spaghetti
 150 GRAM beef
-3 PIECES tomato
+100 GRAM tomato
 200 GRAM canned_tomato
 0.5 PIECES onion
 1 PIECES garlic
 1 TABLESPOON plantoil
-1 PIECES carrot
+100 GRAM carrot
 50 GRAM cheese
 1 TEASPOON oregano
 25 GRAM butter
