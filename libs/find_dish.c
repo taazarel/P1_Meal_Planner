@@ -1,3 +1,4 @@
+#include "include/dish_struct.h"
 #include "include/ingredients_struct.h"
 #include "include/load_ingredients.h"
 #include <dirent.h>
@@ -17,6 +18,7 @@ char **match_dish_and_fridge_malloc(char **files, char *directory,
       load_ingredients("fridge.txt", ingredients_fridge, MAX_INGREDIENTS);
   char **matching_dishes = (char **)malloc(sizeof(char *) * TOTAL_DISHES);
   if (matching_dishes == NULL) {
+    free(matching_dishes);
     printf("Error: Could not allocate memory for dishes");
     exit(1);
   }
@@ -24,9 +26,12 @@ char **match_dish_and_fridge_malloc(char **files, char *directory,
   size_t index = 0;
   for (size_t i = 0; i < TOTAL_DISHES; i++) {
     size_t total_length = strlen(directory) + strlen(files[i]) + 1;
-    char *filepath = malloc(total_length);
-    if (filepath == NULL)
-      return matching_dishes;
+    char *filepath = (char *)malloc(total_length);
+    if (filepath == NULL) {
+      free(matching_dishes);
+      free(filepath);
+      exit(1);
+    }
     strcpy(filepath, directory);
     strcat(filepath, files[i]);
 
@@ -49,9 +54,11 @@ char **match_dish_and_fridge_malloc(char **files, char *directory,
         }
       }
     }
+    // printf("Matches: %-10d | Dish Amount: %d\n", matches, dish_amount);
     if (matches >= dish_amount) {
       matching_dishes[index] = files[i];
       index++;
+      // printf("Found match number: %zu\n", index);
     }
   }
   return matching_dishes;
@@ -91,6 +98,7 @@ char *find_dish(void) {
       free(files);
       closedir(dir);
       return "Error: Could not allocate memory for a filepath";
+      // Might just want this to exit instead
     }
 
     strcpy(files[dish_count], entry->d_name);

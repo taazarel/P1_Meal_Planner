@@ -5,5 +5,5 @@
 200 GRAM chicken
 200 GRAM carrot
 1 TABLESPOON plantoil
-1 TABLESPOON salt_and_peber
+1 TEASPOON salt_and_peber
 10 GRAM butter 
