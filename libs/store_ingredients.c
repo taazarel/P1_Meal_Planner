@@ -34,7 +34,7 @@ int store_ingredients(void) {
     return 0;
   }
 
-  printf("What ingredients do you have? (To exit type 'q')\n");
+  printf("What ingredients do you have? (When you are done with all the ingredients type 'q')\n");
 
   while (scanf(" %49[^\n]", input) == 1 && strcmp(input, "q") != 0) {
 
