@@ -1,8 +1,9 @@
-#include "../libs/include/config.h"
-#include "../libs/include/dish_struct.h"
-#include "../libs/include/ingredients_struct.h"
-#include "../libs/include/load_ingredients.h"
 #include "../libs/include/menu.h"
-#include "../libs/include/store_ingredients.h"
+#include <stdlib.h>
+#include <time.h>
 
-int main(void) { return 0; }
+int main(void) {
+  srand(time(NULL));
+  run_menu();
+  return 0;
+}

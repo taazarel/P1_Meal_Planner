@@ -1,7 +1,9 @@
 #include "include/menu.h"
+#include "include/find_dish.h"
 #include "include/store_ingredients.h"
 #include <ncurses.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 void print_centered(int row, const char *text) {
@@ -39,7 +41,8 @@ int next_page(void) {
 
     /* Kun keybinds */
     mvprintw(1, 2, "UP/DOWN: move");
-    mvprintw(2, 2, "ENTER/SPACE: toggle   d: done   q: quit. r: show recipe");
+    mvprintw(2, 2,
+             "ENTER/SPACE: toggle   d: done   q: quit. r: show random recipe");
     for (int i = 0; i < total; i++) {
       char marker = ' ';
       if (i == cursor) {
@@ -60,9 +63,16 @@ int next_page(void) {
       return 0;
     if (key == 'q' || key == 'Q')
       return -1;
-    if (key == 'r' || key == 'R')
-      // show_recipe();
-      return -1;
+    if (key == 'r' || key == 'R') {
+      char *matching_dish = find_dish();
+      char *directory = "./recipes/";
+      size_t total_length = strlen(directory) + strlen(matching_dish) + 1;
+      char *filepath = (char *)malloc(total_length);
+      strcpy(filepath, directory);
+      strcat(filepath, matching_dish);
+      show_recipe(filepath);
+      free(filepath);
+    }
   }
 }
 
@@ -79,7 +89,7 @@ int show_recipe(char *filepath) {
     } else {
       while (fgets(line, sizeof(line), file) != NULL) {
         mvprintw(row, 2, "%s", line);
-        row += 2;
+        row += 1;
       }
       fclose(file);
     }

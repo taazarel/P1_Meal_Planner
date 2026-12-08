@@ -5,7 +5,7 @@ add_executable(config_test_exe config_test.c)
 target_link_libraries(config_test_exe config)
 
 add_executable(mealplanner main.c)
-target_link_libraries(mealplanner config dish_struct ingredients_struct)
+target_link_libraries(mealplanner menu find_dish load_ingredients store_ingredients ingredients_struct)
 
 add_executable(find_dish_test_exe find_dish_test.c)
 target_link_libraries(find_dish_test_exe find_dish store_ingredients load_ingredients ingredients_struct)
