@@ -1,4 +1,3 @@
-#include "include/dish_struct.h"
 #include "include/ingredients_struct.h"
 #include "include/load_ingredients.h"
 #include <dirent.h>
@@ -54,11 +53,10 @@ char **match_dish_and_fridge_malloc(char **files, char *directory,
         }
       }
     }
-    // printf("Matches: %-10d | Dish Amount: %d\n", matches, dish_amount);
     if (matches >= dish_amount) {
-      matching_dishes[index] = files[i];
-      index++;
-      // printf("Found match number: %zu\n", index);
+      matching_dishes[i] = files[i];
+    } else {
+      matching_dishes[i] = NULL;
     }
   }
   return matching_dishes;
@@ -72,7 +70,7 @@ char *find_dish(void) {
   dir = opendir(directory);
   if (dir == NULL) {
     closedir(dir);
-    return "Error: Could not open dishes directory";
+    return NULL;
     // Might just want this to exit instead
   }
 
@@ -80,7 +78,7 @@ char *find_dish(void) {
   if (files == NULL) {
     closedir(dir);
     free(files);
-    return "Error: Could not allocate memory for the filepath array";
+    return NULL;
     // Might just want this to exit instead
   }
 
@@ -97,7 +95,7 @@ char *find_dish(void) {
         free(files[i]);
       free(files);
       closedir(dir);
-      return "Error: Could not allocate memory for a filepath";
+      return NULL;
       // Might just want this to exit instead
     }
 
@@ -114,7 +112,7 @@ char *find_dish(void) {
       files, directory, ingredients_fridge, ingredients_dish);
 
   if (!matching_dishes) {
-    return "Error during dish matching";
+    return NULL;
   }
 
   char *result[TOTAL_DISHES];
@@ -123,11 +121,15 @@ char *find_dish(void) {
     if (matching_dishes[i] != NULL) {
       result[matches] = matching_dishes[i];
       matches++;
-      // printf("Match %d found\n", matches);
     }
   }
 
   free(matching_dishes);
-
-  return matches ? result[rand() % matches] : "No matching dishes found";
+  if (!matches) {
+    return NULL;
+  }
+  int random = rand() % matches;
+  printf("matches: %d\n", matches);
+  printf("random: %d\n", random);
+  return result[random];
 }

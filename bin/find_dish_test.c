@@ -13,6 +13,6 @@ int main(void) {
     ingredients = store_ingredients();
   }
   char *matching_dish = find_dish();
-  printf("%s", matching_dish);
+  printf("The matching dish is: %s\n", matching_dish);
   return 0;
 }
