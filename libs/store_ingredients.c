@@ -5,6 +5,8 @@
 #include <string.h>
 
 #define MAX_INGREDIENT_LENGTH 50
+#define FILENAME_SIZE 128
+#define MAX_LINE_LENGTH 256
 
 static const char *unit_names[] = {"TEASPOON", "TABLESPOON", "PIECES", "GRAM",
                                    "MILLILITERS"};
@@ -66,23 +68,6 @@ int store_ingredients(void) {
   return count;
 }
 
-double store_ingredient(int index) {
-  double amount = 0.0;
-  FILE *file = fopen("fridge.txt", "a");
-  if (file == NULL) {
-    printf("Could not open fridge.txt");
-    exit(1);
-  }
-  if (scanf("%lf", &amount) != 1 || amount <= 0) {
-    printf("Error: The entered value is not valid\n");
-    exit(1);
-  }
-  fprintf(file, "%lf %s %s\n", amount,
-          unit_to_string(liste[index].unit_of_measurement), liste[index].name);
-  fclose(file);
-  return amount;
-}
-
 int exists(const char *filepath) {
   FILE *file;
   if ((file = fopen(filepath, "r"))) {
@@ -102,22 +87,55 @@ void create_fridge(void) {
   fclose(file);
 }
 
-double store_ingredient_read(int index) {
-  double amount = 0.0;
+void replace_line(int replace_line, char *replacement) {
+  FILE *original, *temp;
+  char original_filename[FILENAME_SIZE];
+  char temp_filename[FILENAME_SIZE];
+  char buffer[MAX_LINE_LENGTH];
+
+  strcpy(original_filename, "fridge.txt");
+  strcpy(temp_filename, "temp__");
+  strcat(temp_filename, original_filename);
+
+  original = fopen(original_filename, "r");
+  temp = fopen(temp_filename, "w");
+  if (original == NULL || temp == NULL) {
+    fclose(original);
+    fclose(temp);
+    printf("Error: Could not open file(s)\n");
+    exit(1);
+  }
+
+  int keep_reading = 1;
+  int current_line = 1;
+  do {
+    fgets(buffer, MAX_LINE_LENGTH, original);
+    if (feof(original))
+      keep_reading = 0;
+    else if (current_line == replace_line) {
+      fputs(replacement, temp);
+    } else {
+      fputs(buffer, temp);
+    }
+    current_line++;
+  } while (keep_reading);
+
+  fclose(original);
+  fclose(temp);
+  remove(original_filename);
+  rename(temp_filename, original_filename);
+}
+
+double store_ingredient(int index, double amount) {
   FILE *file = fopen("fridge.txt", "r+");
   if (file == NULL) {
     fclose(file);
     printf("Error: Failed to open file\n");
     exit(1);
   }
-  if (scanf("%lf", &amount) != 1 || amount <= 0) {
-    fclose(file);
-    printf("Error: The entered value is not valid\n");
-    return 0.0;
-  }
   double amount_fridge;
-  char unit[200];
-  char name[200];
+  char unit[50];
+  char name[50];
   fpos_t position;
   for (int i = 0; i < total; i++) {
     fgetpos(file, &position);
@@ -130,7 +148,7 @@ double store_ingredient_read(int index) {
   fprintf(file, "%lf %s %s\n", amount + amount_fridge,
           unit_to_string(liste[index].unit_of_measurement), liste[index].name);
   fclose(file);
-  return amount;
+  return amount_fridge + amount;
 }
 
 double remove_ingredient(int index, double amount) {
@@ -141,8 +159,8 @@ double remove_ingredient(int index, double amount) {
     exit(1);
   }
   double amount_fridge;
-  char unit[200];
-  char name[200];
+  char unit[50];
+  char name[50];
   fpos_t position;
   for (int i = 0; i < total; i++) {
     fgetpos(file, &position);
@@ -152,8 +170,30 @@ double remove_ingredient(int index, double amount) {
       break;
     }
   }
-  fprintf(file, "%lf %s %s\n", amount_fridge - amount,
+  fprintf(file, "%lf %s %s", amount_fridge - amount,
           unit_to_string(liste[index].unit_of_measurement), liste[index].name);
   fclose(file);
-  return amount;
+  return amount_fridge - amount;
+}
+
+void use_ingredients(const char *dish) {
+  const char *directory = "./dishes/";
+  size_t total_len = strlen(directory) + strlen(dish) + 1;
+  char *filepath = (char *)malloc(total_len);
+  strcpy(filepath, directory);
+  strcat(filepath, dish);
+  FILE *file = fopen(filepath, "r");
+  if (file == NULL) {
+    return;
+  }
+  free(filepath);
+
+  char unit[50];
+  char name[50];
+  double amount = 0;
+  while (fscanf(file, "%lf %[a-zA-Z] %s", &amount, unit, name) == 3) {
+    int index = find_ingredients(name);
+    remove_ingredient(index, amount);
+  }
+  fclose(file);
 }

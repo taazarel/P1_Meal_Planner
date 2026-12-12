@@ -12,6 +12,31 @@ void print_centered(int row, const char *text) {
   mvprintw(row, (COLS - (int)strlen(text)) / 2, "%s", text);
 }
 
+int show_random_recipe(void) {
+  const char *matching_dish = find_dish();
+  if (matching_dish == NULL) {
+    clear();
+    mvprintw(1, 2, "Error: Empty fridge, please fill before asking for a dish");
+    mvprintw(2, 2, "Press any key to exit");
+    refresh();
+    getch();
+    return 1;
+  }
+  char *directory = "./recipes/";
+  size_t total_length = strlen(directory) + strlen(matching_dish) + 1;
+  char *filepath = (char *)malloc(total_length);
+  if (filepath == NULL) {
+    free(filepath);
+    return 1;
+  }
+  strcpy(filepath, directory);
+  strcat(filepath, matching_dish);
+  show_recipe(filepath);
+  use_ingredients(matching_dish);
+  free(filepath);
+  return 0;
+}
+
 int welcome_page(void) {
   int cursor = 0;
   while (1) {
@@ -44,27 +69,10 @@ int welcome_page(void) {
     if ((key == '\n' || key == KEY_ENTER || key == ' ') && cursor == 0) {
       return 1;
     } else if ((key == '\n' || key == KEY_ENTER || key == ' ') && cursor == 1) {
-      const char *matching_dish = find_dish();
-      if (matching_dish == NULL) {
-        clear();
-        mvprintw(1, 2,
-                 "Error: Empty fridge, please fill before asking for a dish");
-        mvprintw(2, 2, "Press any key to exit");
-        refresh();
-        getch();
+      int result = show_random_recipe();
+      if (result == 1) {
         continue;
       }
-      char *directory = "./recipes/";
-      size_t total_length = strlen(directory) + strlen(matching_dish) + 1;
-      char *filepath = (char *)malloc(total_length);
-      if (filepath == NULL) {
-        free(filepath);
-        continue;
-      }
-      strcpy(filepath, directory);
-      strcat(filepath, matching_dish);
-      show_recipe(filepath);
-      free(filepath);
     }
     if (key == 'q' || key == 'Q') {
       return 0;
@@ -83,8 +91,8 @@ int next_page(void) {
   int *selected = calloc(total, sizeof(int));
   double *amounts = calloc(total, sizeof(double));
   Ingredient_t ingredients[total];
-  load_ingredients("fridge.txt", ingredients, total);
   while (1) {
+    load_ingredients("fridge.txt", ingredients, total);
     clear();
 
     /* Kun keybinds */
@@ -119,35 +127,20 @@ int next_page(void) {
       mvprintw(3 + cursor, 2, "%c [x] %-15s| ", '>', liste[cursor].name);
       selected[cursor] = 1;
       refresh();
-      double amount = store_ingredient_read(cursor);
-      ingredients[cursor].amount += amount;
+      double amount;
+      mvscanw(3 + cursor, 2, "%lf", &amount);
+      amount = store_ingredient(cursor, amount);
+      ingredients[cursor].amount = amount;
     }
     if (key == 'd' || key == 'D')
       return 0;
     if (key == 'q' || key == 'Q')
       return -1;
     if (key == 'r' || key == 'R') {
-      const char *matching_dish = find_dish();
-      if (matching_dish == NULL) {
-        clear();
-        mvprintw(1, 2,
-                 "Error: Empty fridge, please fill before asking for a dish");
-        mvprintw(2, 2, "Press any key to exit");
-        refresh();
-        getch();
+      int result = show_random_recipe();
+      if (result == 1) {
         continue;
       }
-      char *directory = "./recipes/";
-      size_t total_length = strlen(directory) + strlen(matching_dish) + 1;
-      char *filepath = (char *)malloc(total_length);
-      if (filepath == NULL) {
-        free(filepath);
-        continue;
-      }
-      strcpy(filepath, directory);
-      strcat(filepath, matching_dish);
-      show_recipe(filepath);
-      free(filepath);
     }
   }
   free(selected);
