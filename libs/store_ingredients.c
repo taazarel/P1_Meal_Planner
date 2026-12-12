@@ -127,7 +127,7 @@ void replace_line(int replace_line, char *replacement) {
 }
 
 double store_ingredient(int index, double amount) {
-  FILE *file = fopen("fridge.txt", "r+");
+  FILE *file = fopen("fridge.txt", "r");
   if (file == NULL) {
     fclose(file);
     printf("Error: Failed to open file\n");
@@ -136,23 +136,28 @@ double store_ingredient(int index, double amount) {
   double amount_fridge;
   char unit[50];
   char name[50];
-  fpos_t position;
+  char replacement_line[MAX_LINE_LENGTH];
   for (int i = 0; i < total; i++) {
-    fgetpos(file, &position);
     fscanf(file, "%lf %[a-zA-Z] %s\n", &amount_fridge, unit, name);
     if (strcmp(liste[index].name, name) == 0) {
-      fsetpos(file, &position);
       break;
     }
   }
-  fprintf(file, "%lf %s %s\n", amount + amount_fridge,
-          unit_to_string(liste[index].unit_of_measurement), liste[index].name);
+  char total_amount[64];
+  sprintf(total_amount, "%lf", amount_fridge + amount);
+  strcpy(replacement_line, total_amount);
+  strcat(replacement_line, " ");
+  strcat(replacement_line, unit);
+  strcat(replacement_line, " ");
+  strcat(replacement_line, name);
+  strcat(replacement_line, "\n");
   fclose(file);
+  replace_line(index + 1, replacement_line);
   return amount_fridge + amount;
 }
 
 double remove_ingredient(int index, double amount) {
-  FILE *file = fopen("fridge.txt", "r+");
+  FILE *file = fopen("fridge.txt", "r");
   if (file == NULL) {
     fclose(file);
     printf("Error: Failed to open file\n");
@@ -161,18 +166,23 @@ double remove_ingredient(int index, double amount) {
   double amount_fridge;
   char unit[50];
   char name[50];
-  fpos_t position;
+  char replacement_line[MAX_LINE_LENGTH];
   for (int i = 0; i < total; i++) {
-    fgetpos(file, &position);
     fscanf(file, "%lf %[a-zA-Z] %s\n", &amount_fridge, unit, name);
     if (strcmp(liste[index].name, name) == 0) {
-      fsetpos(file, &position);
       break;
     }
   }
-  fprintf(file, "%lf %s %s", amount_fridge - amount,
-          unit_to_string(liste[index].unit_of_measurement), liste[index].name);
+  char total_amount[64];
+  sprintf(total_amount, "%lf", amount_fridge - amount);
+  strcpy(replacement_line, total_amount);
+  strcat(replacement_line, " ");
+  strcat(replacement_line, unit);
+  strcat(replacement_line, " ");
+  strcat(replacement_line, name);
+  strcat(replacement_line, "\n");
   fclose(file);
+  replace_line(index + 1, replacement_line);
   return amount_fridge - amount;
 }
 
