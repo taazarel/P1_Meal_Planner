@@ -129,7 +129,5 @@ char *find_dish(void) {
     return NULL;
   }
   int random = rand() % matches;
-  printf("matches: %d\n", matches);
-  printf("random: %d\n", random);
   return result[random];
 }

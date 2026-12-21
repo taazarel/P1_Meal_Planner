@@ -89,7 +89,6 @@ int welcome_page(void) {
 int next_page(void) {
   int cursor = 0;
   int *selected = calloc(total, sizeof(int));
-  double *amounts = calloc(total, sizeof(double));
   Ingredient_t ingredients[total];
   while (1) {
     load_ingredients("fridge.txt", ingredients, total);
@@ -144,11 +143,10 @@ int next_page(void) {
     }
   }
   free(selected);
-  free(amounts);
 }
 
 int show_recipe(char *filepath) {
-  for (;;) {
+  while (1) {
     FILE *file = fopen(filepath, "r");
     char line[256];
     int row = 1;
