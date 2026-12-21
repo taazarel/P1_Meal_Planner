@@ -12,6 +12,12 @@ The bin folder is used for any endpoints which results in binary files, such as 
 
 ./libs and ./libs/include contain the library files necessary for compilation.
 
+## Prerequisites
+This program requires a curses library which comes included on UNIX-like systems but not on Windows.
+If you are using windows, consider either using Windows Subsystem for Linux (WSL) if you have it installed, or installing a curses library such as pdcurses.
+
+This program also requires Cmake.
+
 ## Building & Running the Program
 At the root of the folder run
 ```bash
